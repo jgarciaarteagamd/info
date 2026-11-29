@@ -1,7 +1,8 @@
 # Atlas ORL · Atlas ENT
 
 Sitio de información para pacientes del Dr. Juan García Arteaga, otorrinolaringólogo.
-Se publica en **jgarciaarteaga.pro** (Netlify) en español (`/es/`) e inglés (`/en/`).
+Se publica en **info.jgarciaarteaga.pro** (Netlify) en español (`/es/`) e inglés (`/en/`).
+La página principal de la consulta, **jgarciaarteaga.pro**, está en el repositorio website.
 
 ## Cómo se añade contenido
 
@@ -44,8 +45,8 @@ Se regeneran con `node scripts/make-signature.mjs` (requiere Playwright con Chro
 - Las zonas seleccionables y su posición sobre la cabeza están en `src/data/zones.ts` (`hit`).
 - `assets/atlas.glb`: mallas anatómicas reales de cabeza y cuello (cráneo, columna cervical, senos, fosas nasales, lengua, dientes, faringe, laringe, tráquea, tiroides, ganglios y glándulas salivales) extraídas del atlas abierto Z-Anatomy / BodyParts3D con `scripts/extract-atlas.mjs`. Licencia y créditos en `assets/ATLAS-LICENSE.md`.
 - `scripts/bake-anatomy.mjs`: ajusta ese atlas a la cabeza del holograma con una deformación suave guiada por puntos craneofaciales (vértex, nasion, conducto auditivo, punta nasal, incisivos, mentón, hioides, cricoides…) y lo guarda en `src/assets/anatomy.bin`. Lo que el atlas no trae o solo licencia para uso no comercial (oído medio e interno, seno maxilar, cuerdas vocales, adenoides) se modela a mano en el mismo script. `npm run bake` regenera ambos archivos.
-- `public/holo/fallback.webp`: foto fija del holograma (tres cuartos, sin ninguna zona iluminada) para navegadores sin WebGL. Es la misma imagen que muestran la página profesional y la de trayectoria (`src/assets/holo-head.webp` en Website y Portfolio). Se regenera con `node scripts/make-holo-photo.mjs http://localhost:4321/es/ public/holo/fallback.webp` con `npm run dev` en marcha (requiere Playwright con Chromium y Python con Pillow).
-- Website y Portfolio muestran este mismo holograma en pequeño (`createHologram` con `interactive: false`): llevan copia de `src/scripts/holo.js`, de `src/assets/head.bin` y un `holo-skeleton.bin` con solo el esqueleto (`node scripts/bake-anatomy.mjs assets/atlas.glb <destino> bone`). Si cambian aquí, se copian allí.
+- `public/holo/fallback.webp`: foto fija del holograma (tres cuartos, sin ninguna zona iluminada) para navegadores sin WebGL. Es la misma imagen que muestran la página profesional y la de trayectoria (`src/assets/holo-head.webp` en website y bio). Se regenera con `node scripts/make-holo-photo.mjs http://localhost:4321/es/ public/holo/fallback.webp` con `npm run dev` en marcha (requiere Playwright con Chromium y Python con Pillow).
+- website y bio muestran este mismo holograma en pequeño (`createHologram` con `interactive: false`): llevan copia de `src/scripts/holo.js`, de `src/assets/head.bin` y un `holo-skeleton.bin` con solo el esqueleto (`node scripts/bake-anatomy.mjs assets/atlas.glb <destino> bone`). Si cambian aquí, se copian allí.
 - El esqueleto (grupo `bone`) no pertenece a ninguna zona: se ve tenue siempre y gana presencia al elegir una zona.
 
 ## Banners para redes
@@ -57,3 +58,7 @@ Se regeneran con `node scripts/make-signature.mjs` (requiere Playwright con Chro
 
 Para la foto de perfil del negocio sirve `brand/monogram-dark.png`.
 Se regeneran con `node scripts/make-banners.mjs` (requiere Playwright con Chromium y `npm install` para las fuentes).
+
+## Manual de imagen corporativa
+
+El repositorio **brand** genera `brand.jgarciaarteaga.pro`, una página privada con los logotipos, colores, tipografía, piezas de diseño, firma y perfiles. No guarda copia: al generarse descarga este repositorio y lee `brand/`, `public/`, `src/styles/global.css` y `src/data/mark.js`. Si se mueven o renombran, hay que cambiar también `brand/build.mjs`; si este repositorio pasa a privado, brand no podrá descargarlo.
