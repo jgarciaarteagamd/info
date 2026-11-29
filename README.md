@@ -34,6 +34,7 @@ npm run build    # genera dist/
 - `jga-firma.svg`: el isotipo sobre un cuadro oscuro con esquinas cortadas y fondo transparente.
 
 La imagen se sirve desde la web: `public/firma/jga-firma.png` (228 × 228, se muestra a 76 × 76, la altura del texto de la firma) y `public/firma/jga-firma-76.png` (76 × 76, para insertarla por URL).
+La firma la carga desde `https://info.jgarciaarteaga.pro/firma/jga-firma.png`. Las firmas anteriores, ya enviadas o pegadas en Gmail, usan `https://jgarciaarteaga.pro/firma/…`: el `netlify.toml` de Website redirige esa ruta a `info.`, así que esa regla no debe quitarse.
 Se regeneran con `node scripts/make-signature.mjs` (requiere Playwright con Chromium).
 
 ## Holograma
