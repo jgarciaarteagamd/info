@@ -60,4 +60,4 @@ Se regeneran con `node scripts/make-banners.mjs` (requiere Playwright con Chromi
 
 ## Manual de imagen corporativa
 
-`brand-site/` genera **brand.jgarciaarteaga.pro**, una página privada (con contraseña) con los logotipos, colores, tipografía, piezas de diseño, fondos, firma, perfiles y dominios, leídos de `brand/`, `public/` y `src/styles/global.css`. Se publica como un proyecto de Netlify aparte con directorio base `brand-site`: los pasos están en [`brand-site/README.md`](brand-site/README.md).
+El repositorio **brand** genera `brand.jgarciaarteaga.pro`, una página privada con los logotipos, colores, tipografía, piezas de diseño, firma y perfiles. No guarda copia: al generarse descarga este repositorio y lee `brand/`, `public/`, `src/styles/global.css` y `src/data/mark.js`. Si se mueven o renombran, hay que cambiar también `brand/build.mjs`; si este repositorio pasa a privado, brand no podrá descargarlo.
