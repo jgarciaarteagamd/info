@@ -1,6 +1,6 @@
 // Takes the still of the hologram (three-quarter view, no zone lit) that stands in for it
 // where WebGL is missing, and that the other two sites show as a picture:
-// public/holo/fallback.webp here, src/assets/holo-head.webp in Website and Portfolio.
+// public/holo/fallback.webp here, src/assets/holo-head.webp in the website and bio repositories.
 //
 //   npm run dev                       (in another terminal)
 //   node scripts/make-holo-photo.mjs http://localhost:4321/es/ public/holo/fallback.webp
