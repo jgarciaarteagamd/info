@@ -1,0 +1,20 @@
+# Manual de imagen corporativa — brand.jgarciaarteaga.pro (privado)
+# Proyecto de Netlify propio con «Base directory» = brand-site.
+# La contraseña la pide netlify/edge-functions/auth.js (BRAND_USER y BRAND_PASSWORD).
+[build]
+  command = "npm run build"
+  publish = "dist"
+  edge_functions = "netlify/edge-functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "private, no-cache"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    X-Frame-Options = "DENY"

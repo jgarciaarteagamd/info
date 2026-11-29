@@ -57,3 +57,7 @@ Se regeneran con `node scripts/make-signature.mjs` (requiere Playwright con Chro
 
 Para la foto de perfil del negocio sirve `brand/monogram-dark.png`.
 Se regeneran con `node scripts/make-banners.mjs` (requiere Playwright con Chromium y `npm install` para las fuentes).
+
+## Manual de imagen corporativa
+
+`brand-site/` genera **brand.jgarciaarteaga.pro**, una página privada (con contraseña) con los logotipos, colores, tipografía, piezas de diseño, fondos, firma, perfiles y dominios, leídos de `brand/`, `public/` y `src/styles/global.css`. Se publica como un proyecto de Netlify aparte con directorio base `brand-site`: los pasos están en [`brand-site/README.md`](brand-site/README.md).
