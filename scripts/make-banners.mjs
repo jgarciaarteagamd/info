@@ -1,4 +1,4 @@
-// Renders the social profile banners (LinkedIn, WhatsApp Business) into brand/social/.
+// Renders the social profile banners (LinkedIn, WhatsApp Business, Facebook) into brand/social/.
 // Same look as the site: void background, cyan hologram, amber accent, Oxanium + Instrument Sans.
 // Usage: node scripts/make-banners.mjs   (needs Playwright with a Chromium build)
 import { writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
@@ -22,7 +22,9 @@ mkdirSync(out, { recursive: true });
 
 const file = (p) => pathToFileURL(resolve(root, p)).href;
 const font = (pkg, name) => file(`node_modules/@fontsource/${pkg}/files/${name}.woff2`);
-const head = file('public/holo/fallback.webp');
+// The anatomical hologram still (ear, sinuses, glands, larynx) the banners were designed with.
+// It is not the site's WebGL fallback, which later became a still of the bare head.
+const head = file('assets/banner-head.webp');
 
 const text = {
   es: {
@@ -106,6 +108,24 @@ const banners = [
         <span class="rule" style="width:110px; margin-top:34px;"></span>
         <p class="areas" style="font-size:32px; margin-top:34px;">${t.areas.replaceAll(' · ', '<i>·</i>')}</p>
         <p class="site" style="font-size:32px; margin-top:22px;">${site}</p>
+      </div>`,
+  },
+  {
+    // Facebook Page cover, 1640×924. Phones show the whole image (≈16:9); computers show
+    // only the middle 1640×624 band (y 150–774), so everything sits inside that band.
+    // The profile picture (the JGA isotipo, so no isotipo here) overlaps the lower left of the
+    // band on both, so the text block stays in its upper part and the head on the right.
+    name: 'facebook-cover',
+    w: 1640, h: 924,
+    vars: '--glow-x:76%; --cell:52px;',
+    body: (t) => `
+      <img class="head" src="${head}" style="height:1010px; right:90px; top:-40px;">
+      <div class="text" style="left:130px; top:236px; width:760px;">
+        <p class="name" style="font-size:76px; white-space:normal;">${t.name}</p>
+        <p class="role" style="font-size:26px; letter-spacing:.32em; margin-top:22px;">${t.role}</p>
+        <span class="rule" style="width:96px; margin-top:26px;"></span>
+        <p class="areas" style="font-size:28px; margin-top:26px;">${t.areas.replaceAll(' · ', '<i>·</i>')}</p>
+        <p class="site" style="font-size:28px; margin-top:16px;">${site}</p>
       </div>`,
   },
 ];

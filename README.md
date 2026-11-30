@@ -55,9 +55,11 @@ Se regeneran con `node scripts/make-signature.mjs` (requiere Playwright con Chro
 
 - `linkedin-banner-*.png` (1584 × 396): portada del perfil de LinkedIn. El texto empieza a la derecha de la foto de perfil.
 - `whatsapp-banner-*.png` (1920 × 1080, 16:9): portada del perfil de WhatsApp Business. El centro inferior queda libre para la foto de perfil.
+- `facebook-cover-*.png` (1640 × 924): portada de la página de Facebook. En el móvil se ve entera; en el ordenador solo la franja central de 1640 × 624, así que todo el texto va dentro de esa franja y por encima de la foto de perfil, que tapa la parte inferior izquierda. No lleva el isotipo porque la foto de perfil ya es el isotipo.
 
-Para la foto de perfil del negocio sirve `brand/monogram-dark.png`.
+Para la foto de perfil del negocio sirve `brand/monogram-dark.png`; en Facebook e Instagram, `brand/monogram-light.png` (el isotipo sobre blanco).
 Se regeneran con `node scripts/make-banners.mjs` (requiere Playwright con Chromium y `npm install` para las fuentes).
+La cabeza de los banners es `assets/banner-head.webp`, la foto del holograma con anatomía con la que se diseñaron (no la de `public/holo/fallback.webp`, que ahora es la cabeza sin anatomía).
 
 ## Manual de imagen corporativa
 
